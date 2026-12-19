@@ -1,0 +1,34 @@
+{
+  "name": "Sorainu Studio",
+  "id": "com.sorainu-studio.vpm",
+  "url": "https://sorainu-studio.github.io/vpm/index.json",
+  "author": "Sorainu Studio",
+  "packages": {
+    "com.sorainu-studio.facelink.avatarkit": {
+      "versions": {
+        "0.3.0": {
+          "name": "com.sorainu-studio.facelink.avatarkit",
+          "displayName": "FaceLink Avatar Exporter",
+          "version": "0.3.0",
+          "unity": "2022.3",
+          "unityRelease": "22f1",
+          "description": "Export VRChat avatars for FaceLink on iPhone and iPad.",
+          "author": {
+            "name": "Sorainu Studio"
+          },
+          "license": "MIT",
+          "vpmDependencies": {
+            "com.vrchat.avatars": ">=3.10.6"
+          },
+          "url": "https://github.com/sorainu-studio/vpm/releases/download/facelink-avatarkit-v0.3.0/FaceLinkAvatarKit-0.3.0-vpm.zip",
+          "documentationUrl": "https://github.com/sorainu-studio/vpm/blob/main/docs/facelink-avatar-exporter.md",
+          "changelogUrl": "https://github.com/sorainu-studio/vpm/releases/tag/facelink-avatarkit-v0.3.0",
+          "legacyFolders": {
+            "Assets/FaceLinkAvatarKit": ""
+          },
+          "zipSHA256": "46c335639fdc1dd4e36cf8570322a094b58ef530cc9b0ac1250faf546946725a"
+        }
+      }
+    }
+  }
+}
