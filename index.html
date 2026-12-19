@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>FaceLink Avatar Exporter · Sorainu Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10121b;color:#f6f8ff;font:16px/1.65 system-ui,sans-serif;word-break:keep-all}main,header,footer{max-width:960px;margin:auto;padding:24px clamp(20px,5vw,56px)}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{border-bottom:1px solid #303343}header strong{font-size:18px;letter-spacing:-.4px}button,select,.primary{border:1px solid #41485b;background:#1c2131;color:inherit;font:inherit;border-radius:10px;padding:.55em 1em;cursor:pointer}select{font-size:14px}a,.blue{color:#6AA8F8}a{text-underline-offset:4px}main{padding-block:clamp(36px,8vh,94px)}.brand{font-size:15px;letter-spacing:.14em;font-weight:850}h1{font-size:clamp(37px,7vw,72px);line-height:1.05;letter-spacing:-.05em;margin:12px 0 24px}p{max-width:620px;color:#c9cede;margin:16px 0 24px}.primary{display:inline-flex;align-items:center;gap:30px;background:linear-gradient(105deg,#6AA8F8,#A98BD0);color:#101424;text-decoration:none;font-weight:750;padding:14px 24px;border:none}.primary:hover,button:hover{filter:brightness(1.12)}.tag{font-size:14px;font-weight:600;letter-spacing:0;color:#cbb9ee;border-radius:24px;background:#292444;padding:4px 12px}section{margin-top:44px;padding:24px;border:1px solid #343b50;border-radius:18px;background:#181c29}h2{margin:0 0 14px;font-size:19px}code{font-size:15px;overflow-wrap:anywhere;color:#d6e6ff}button{font-size:14px}section p,footer{font-size:14px;color:#b6bfd4}section p{margin:14px 0 0}footer{border-top:1px solid #303343}#status{display:block;color:#b1dfda}nav{display:flex;gap:24px;flex-wrap:wrap;margin-top:26px}:focus-visible{outline:3px solid white;outline-offset:4px}
+</style>
+<header><strong>Sorainu Studio</strong><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="ja">日本語</option><option value="en">English</option></select></header>
+<main>
+<div class="line"><div class="brand">FACE<span class="blue">LINK</span></div><span class="tag">v0.3.0</span></div>
+<h1>Avatar Exporter</h1>
+<p id="intro">VRChat 아바타를 iPhone과 iPad의 FaceLink에서 쓸 수 있는 .flavatar 파일로 내보내세요.</p>
+<a class="primary" href="vcc://vpm/addRepo?url=https://sorainu-studio.github.io/vpm/index.json"><span id="add">VCC에 추가</span><span aria-hidden="true">↗</span></a>
+<p id="how">VCC에서 저장소 추가를 승인하고 Manage Project에서 FaceLink Avatar Exporter 옆의 +를 누르세요.</p>
+<section><h2 id="manual">ALCOM · 수동 설치</h2>
+<div class="line"><code id="url">https://sorainu-studio.github.io/vpm/index.json</code><button id="copy">목록 주소 복사</button></div>
+<span id="status" role="status"></span>
+<p id="paste">저장소 추가 화면에 이 주소를 붙여 넣으세요.</p></section>
+<nav><a id="help" href="https://github.com/sorainu-studio/vpm/blob/main/docs/facelink-avatar-exporter.md">사용 설명서</a>
+<a id="file" href="https://github.com/sorainu-studio/vpm/releases/download/facelink-avatarkit-v0.3.0/FaceLinkAvatarKit-0.3.0.unitypackage">.unitypackage 다운로드</a></nav>
+<p id="note">Unity 2022.3.22f1과 iOS Build Support가 필요합니다. VCC와 unitypackage 중 한 가지 방식만 사용하세요.</p>
+</main>
+<footer>© Sorainu Studio <a href="https://github.com/sorainu-studio/vpm">GitHub</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const ids=['intro','add','how','manual','copy','paste','help','file','note'];
+const strings={
+ko:[...ids.map(id=>el(id).textContent),'주소를 복사했습니다.','선택한 주소를 직접 복사해 주세요.'],
+ja:['VRChat アバターを iPhone・iPad の FaceLink 用 .flavatar ファイルにエクスポートします。','VCCに追加','VCC で追加を承認し、Manage Project で FaceLink Avatar Exporter の横の + を押してください。','ALCOM・手動インストール','URL をコピー','リポジトリの追加画面にこの URL を貼り付けてください。','使い方','.unitypackage をダウンロード','Unity 2022.3.22f1 と iOS Build Support が必要です。VCC と unitypackage は併用しないでください。','コピーしました。','選択した URL をコピーしてください。'],
+en:['Export your VRChat avatar as a .flavatar file for FaceLink on iPhone and iPad.','Add to VCC','Confirm the repository in VCC. In Manage Project, click + next to FaceLink Avatar Exporter.','ALCOM and manual setup','Copy listing URL','Paste this URL into the Add Repository dialog.','Read the guide','Download .unitypackage','Requires Unity 2022.3.22f1 and iOS Build Support. Choose either VCC or the Unity package.','URL copied.','Copy the selected URL manually.']};
+function show(lang){el('lang').value=lang;document.documentElement.lang=lang;el('status').textContent='';ids.forEach((id,i)=>el(id).textContent=strings[lang][i])}
+el('lang').onchange=e=>show(e.target.value);
+const pref=navigator.language.split('-')[0];show(Object.hasOwn(strings,pref)?pref:'en');
+el('copy').onclick=async()=>{let result=9;try{await navigator.clipboard.writeText(el('url').textContent)}catch{window.getSelection().selectAllChildren(el('url'));result=10}el('status').textContent=strings[el('lang').value][result]};
+</script>
+</html>
